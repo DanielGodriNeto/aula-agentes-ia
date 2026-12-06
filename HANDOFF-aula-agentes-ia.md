@@ -3,7 +3,7 @@
 Arquivo local. NAO commitar (repo publico; tem caminhos pessoais).
 
 ## Objetivo
-Aula gratuita (ate 2 h, em portugues) sobre sistemas de agentes de IA. Repo publico: https://github.com/DanielGodriNeto/aula-agentes-ia, pasta `C:\Users\Mancato\Documents\Github\aula-agentes-ia`. Instalador de um comando que replica o padrao maestro (Opus) > gerente (Sonnet) > dev (Haiku) com modelos gratis/abertos, mais slides, certificado, exercicios de prompt injection e skills adaptadas.
+Aula gratuita (ate 2 h, em portugues) sobre sistemas de agentes de IA. Repo publico: https://github.com/DanielGodriNeto/aula-agentes-ia, pasta `~\Documents\Github\aula-agentes-ia`. Instalador de um comando que replica o padrao maestro (Opus) > gerente (Sonnet) > dev (Haiku) com modelos gratis/abertos, mais slides, certificado, exercicios de prompt injection e skills adaptadas.
 
 ## Estado (tudo no GitHub, main, ultimo commit 4914111)
 - `install.mjs`: instalador unico em Node (perguntas, `AULA_*` para pular perguntas, `README.md` lista as variaveis). `install.sh` e `install.ps1` so garantem o Node e rodam ele.
@@ -37,5 +37,5 @@ Sem atribuicao de IA em commits. Nao commitar este arquivo. Nunca imprimir/regis
 
 ## Linha para colar na sessao nova
 ```
-Continue de onde parei: leia C:\Users\Mancato\Documents\Github\aula-agentes-ia\HANDOFF-aula-agentes-ia.md e retome pelo item 1 de "O que falta".
+Continue de onde parei: leia ~\Documents\Github\aula-agentes-ia\HANDOFF-aula-agentes-ia.md e retome pelo item 1 de "O que falta".
 ```
