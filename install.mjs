@@ -185,7 +185,8 @@ async function main() {
   say(`Memoria de video detectada: ${vram} GB (0 = nenhuma).`);
 
   const hasClaudeCmd = has('claude'), hasCodexCmd = has('codex');
-  const subs = await checks('AULA_SUBS', 'Voce tem assinatura de alguma destas? (Claude Code e Codex sao pagos; se marcar, eles viram o motor principal)',
+  const subsSet = envRaw('AULA_CLAUDE') !== undefined && envRaw('AULA_CODEX') !== undefined;
+  const subs = subsSet ? [] : await checks('AULA_SUBS', 'Voce tem assinatura de alguma destas? (Claude Code e Codex sao pagos; se marcar, eles viram o motor principal)',
     [['claude', `Claude Code${hasClaudeCmd ? ' (detectado no seu PC)' : ' (nao detectado)'}`], ['codex', `Codex (OpenAI)${hasCodexCmd ? ' (detectado no seu PC)' : ' (nao detectado)'}`]],
     [hasClaudeCmd && 'claude', hasCodexCmd && 'codex'].filter(Boolean));
   const claude = envRaw('AULA_CLAUDE') !== undefined ? isYes(envRaw('AULA_CLAUDE')) : subs.includes('claude');
@@ -193,7 +194,8 @@ async function main() {
 
   const defWhere = (claude || codex) ? [] : [vram >= 16 ? 'pc' : 'cloud'];
   const lm = localModels(vram);
-  const where = await checks('AULA_WHERE', `Onde quer rodar os modelos de IA? ${claude || codex ? '(opcional, voce ja tem assinatura)' : '(marque um ou os dois)'}\n  Nuvem gratis: sem baixar nada; limites de uso. No meu PC: privado e sem limite, mas baixa ${lm.size} e exige placa boa.`,
+  const whereSet = envRaw('AULA_CLOUD') !== undefined && envRaw('AULA_PC') !== undefined;
+  const where = whereSet ? [] : await checks('AULA_WHERE', `Onde quer rodar os modelos de IA? ${claude || codex ? '(opcional, voce ja tem assinatura)' : '(marque um ou os dois)'}\n  Nuvem gratis: sem baixar nada; limites de uso. No meu PC: privado e sem limite, mas baixa ${lm.size} e exige placa boa.`,
     [['cloud', 'Nuvem gratis (OpenCode Zen, sem conta)'], ['pc', `No meu PC (sua placa: ${vram} GB -> ${lm.orch}${lm.dev !== lm.orch ? ' + ' + lm.dev : ''})`]], defWhere);
   const cloud = envRaw('AULA_CLOUD') !== undefined ? isYes(envRaw('AULA_CLOUD')) : where.includes('cloud');
   const pc = envRaw('AULA_PC') !== undefined ? isYes(envRaw('AULA_PC')) : where.includes('pc');
